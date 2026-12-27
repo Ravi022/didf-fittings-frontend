@@ -43,8 +43,44 @@ function One({ k, name, init, done }: { k: string; name: string; init: any; done
 }
 function Import() {
   const [file, setFile] = useState<File | null>(null), [r, setR] = useState<any>(null), { busy, run } = useAction();
-  const send = (commit: boolean) => run(async () => { const f = new FormData(); f.set('commit', commit ? '1' : '0'); f.set('file', file!); setR(await api('POST', '/import/order-file', f)); }, commit ? 'Order book loaded' : undefined);
-  return <section className="card stack"><h2>Order &amp; Idle workbook</h2><p>Loads the Summary sheet as opening balances and the Wt. List sheet as item weights. It replaces the order book loaded earlier, and is refused once plant entries exist against those orders.</p><Field label="Workbook (.xlsx)"><input type="file" accept=".xlsx" onChange={(e) => { setFile(e.target.files?.[0] ?? null); setR(null); }} /></Field>
+  const [progress, setProgress] = useState('');
+  const send = (commit: boolean) => run(async () => {
+    if (!file) return;
+    setProgress(commit ? 'Starting import...' : 'Uploading workbook...');
+    try {
+      let uploadId = commit ? r?.uploadId : undefined;
+      setR(null);
+      if (!commit) {
+        const ticket = await api('POST', '/import/order-file/upload', { size: file.size });
+        if (ticket.direct) {
+          const response = await fetch(ticket.url, { method: 'PUT', body: file, credentials: 'omit' });
+          if (!response.ok) throw new Error('Workbook upload failed. Please try again.');
+          uploadId = ticket.uploadId;
+        }
+      }
+      const form = new FormData();
+      if (!uploadId) {
+        form.set('commit', commit ? '1' : '0');
+        form.set('file', file);
+      }
+      const { jobId } = await api('POST', '/import/order-file', uploadId ? { uploadId, commit } : form);
+      for (;;) {
+        const job = await api('GET', '/import/order-file/' + jobId);
+        if (job.status === 'failed') throw new Error(job.error);
+        if (job.status === 'completed') {
+          setR({ ...job.result, uploadId });
+          if (commit) window.dispatchEvent(new Event('ffp:saved'));
+          return;
+        }
+        setProgress(job.status === 'queued' ? 'Waiting to start...' : commit ? 'Replacing order book...' : 'Checking workbook...');
+        await new Promise(resolve => setTimeout(resolve, 1000));
+      }
+    } finally {
+      setProgress('');
+    }
+  }, commit ? 'Order book loaded' : undefined);
+  return <section className="card stack"><h2>Order &amp; Idle workbook</h2><p>Loads the Summary sheet as opening balances and the Wt. List sheet as item weights. It replaces the order book loaded earlier, and is refused once plant entries exist against those orders.</p><Field label="Workbook (.xlsx)"><input type="file" accept=".xlsx" disabled={busy} onChange={(e) => { setFile(e.target.files?.[0] ?? null); setR(null); }} /></Field>
+    {progress && <p role="status">{progress}</p>}
     {r && <div className="note ok">{r.saved ? 'Loaded' : 'Found'}: {int(r.orders)} orders, {int(r.lines - r.idleLines)} order lines, {int(r.idleLines)} idle stock lines, {int(r.items)} items.</div>}{r?.warnings.length > 0 && <div className="note">{r.warnings.length} rows to look at:<ul>{r.warnings.map((w: string, i: number) => <li key={i}>{w}</li>)}</ul></div>}
-    <div className="row"><button className="btn" disabled={!file || busy} onClick={() => send(false)}>{busy ? 'Reading…' : 'Check file'}</button><button className="btn main" disabled={!file || busy || !r || r.saved} onClick={() => send(true)}>Replace order book</button></div></section>;
+    <div className="row"><button className="btn" disabled={!file || busy} onClick={() => send(false)}>Check file</button><button className="btn main" disabled={!file || busy || !r || r.saved} onClick={() => send(true)}>Replace order book</button></div></section>;
 }

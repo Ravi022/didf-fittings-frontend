@@ -1,5 +1,11 @@
 import type { NextConfig } from 'next';
-const api = process.env.API_URL ?? 'http://127.0.0.1:4010';
+const api = process.env.API_URL?.trim().replace(/\/+$/, '') || 'http://127.0.0.1:4010';
+if (process.env.VERCEL === '1' && process.env.VERCEL_ENV !== 'development') {
+  const origin = new URL(api);
+  if (origin.protocol !== 'https:' || origin.origin !== api) {
+    throw new Error('Set API_URL to the HTTPS backend origin without /api in Vercel.');
+  }
+}
 const config: NextConfig = {
   turbopack: { root: __dirname },
   poweredByHeader: false,
