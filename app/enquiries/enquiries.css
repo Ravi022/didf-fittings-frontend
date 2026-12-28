@@ -1,0 +1,37 @@
+.enquiries-register .enquiry-serial {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.enquiries-register .enquiry-sort-header {
+  padding-block: .25rem;
+}
+
+.enquiry-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  min-height: 2rem;
+  padding-inline: .5rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+}
+
+.enquiry-heading:hover {
+  background: rgb(255 255 255 / 15%);
+}
+
+.enquiry-heading:focus-visible {
+  outline-color: #fff;
+}
+
+.enquiry-heading svg {
+  flex: none;
+  width: .875rem;
+  height: .875rem;
+}
+

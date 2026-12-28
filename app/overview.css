@@ -1,0 +1,209 @@
+@import "./overview-base.css";
+
+:root {
+  --stage-to-cast: #eef0f2;
+  --stage-to-cast-outline: #b1b8c0;
+  --stage-in-process: #1d4ed8;
+  --stage-in-process-tint: #eff6ff;
+  --stage-in-process-outline: #bfdbfe;
+  --stage-inspection: #e5a800;
+  --stage-reprocess: #ef4444;
+  --stage-ready: #1eac52;
+}
+
+/* Foundry theme for the management overview. */
+.overview {
+  /* brand surfaces, scoped so the rest of the app is unchanged */
+  --ink: #142536;
+  --soft: #4f6072;
+  --line: #d6dde5;
+  --bg: #eef2f6;
+  --green: #1c4e78;   /* the app's accent variable, now steel blue */
+  --green-d: #12324f; /* furnace navy */
+  --green-l: #e3edf6;
+  --overview-rule: #e2e8ee;
+  --output-cast: var(--stage-in-process);
+  --output-finished: var(--stage-inspection);
+  --output-accepted: var(--stage-ready);
+  --output-dispatched: #12324f;
+  --output-rejected: var(--stage-reprocess);
+  --red: var(--output-rejected);
+
+  --to-cast: var(--stage-to-cast);
+  --process: var(--output-cast);
+  --awaiting: var(--output-finished);
+  --rework: var(--output-rejected);
+  --ready: var(--output-accepted);
+
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+}
+
+/* ---------- layout: KPIs, balance, output + sales, activity ---------- */
+.overview > * { grid-column: 1 / -1; }
+.overview-charts { display: contents; }
+
+.overview .drill  { order: 1; grid-column: 1 / -1; }
+.overview .output { order: 2; grid-column: span 8; }
+.overview .card:has(> .pipe) { order: 3; grid-column: span 4; align-self: stretch; }
+.overview:not(:has(.pipe)) .output { grid-column: 1 / -1; }
+
+.overview .card { border-radius: 10px; }
+.overview h2 { color: var(--green-d); }
+
+/* ---------- stage colours ---------- */
+.overview .s-to_cast {
+  background: var(--to-cast);
+  box-shadow: inset 0 0 0 1px var(--stage-to-cast-outline);
+}
+.overview .bars .track i {
+  border-radius: 999px;
+}
+.overview .s-process  { background: var(--process); }
+.overview .s-awaiting { background: var(--awaiting); }
+.overview .s-rework   { background: var(--rework); }
+.overview .s-ready    { background: var(--ready); }
+
+.overview [data-stage="to_cast"] {
+  --stage-accent: var(--to-cast);
+  --stage-outline: var(--stage-to-cast-outline);
+}
+.overview [data-stage="process"] {
+  --stage-accent: var(--process);
+  --stage-selected-bg: var(--stage-in-process-tint);
+  --stage-selected-border: var(--stage-in-process-outline);
+  --stage-selected-text: var(--stage-in-process);
+}
+.overview [data-stage="awaiting"] { --stage-accent: var(--awaiting); }
+.overview [data-stage="rework"] { --stage-accent: var(--rework); }
+.overview [data-stage="ready"] { --stage-accent: var(--ready); }
+
+.overview .whole { height: 30px; }
+.overview .stages { gap: 10px; }
+.overview .stages button {
+  border-top: 4px solid var(--stage-outline, var(--stage-accent));
+  padding: 10px;
+  background: var(--card);
+}
+.overview .stages button:not([aria-pressed="true"]):hover {
+  background: var(--action-hover);
+}
+.overview .stages button[aria-pressed="true"] {
+  border-color: var(--stage-selected-border, var(--stage-outline, var(--stage-accent)));
+  background: var(--stage-selected-bg, color-mix(in srgb, var(--stage-accent) 16%, var(--card)));
+  color: var(--stage-selected-text, var(--ink));
+}
+.overview .stages button[aria-pressed="true"] small {
+  color: var(--stage-selected-text, var(--soft));
+}
+
+.overview .drill[data-stage] .stage-table th {
+  background: color-mix(in srgb, var(--stage-accent) 16%, var(--card));
+  border-bottom-color: var(--stage-outline, var(--stage-accent));
+}
+
+.overview .drill[data-stage] .stage-table tbody tr {
+  background: color-mix(in srgb, var(--stage-accent) 4%, var(--card));
+}
+
+.overview .drill[data-stage] .stage-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--stage-accent) 8%, var(--card));
+}
+
+.overview .drill[data-stage] .stage-table tbody tr:is(:hover, :focus-within) {
+  background: color-mix(in srgb, var(--stage-accent) 12%, var(--card));
+}
+
+.overview .drill[data-stage] .stage-table th.table-stage {
+  background: color-mix(in srgb, var(--stage-accent) 24%, var(--card));
+}
+
+.overview .stage-table .table-stage {
+  font-weight: 600;
+}
+
+.overview .stage-table .link.name {
+  font-size: var(--overview-label);
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 1140px) {
+  .overview .output,
+  .overview .card:has(> .pipe) { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .overview .stages { gap: 4px; }
+}
+
+
+/* KPI cards: white, with colour in the text only */
+.overview .overview-summary > div {
+  --kpi: #1e3a5f;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.overview .overview-summary > [data-stage="ready"] { --kpi: #1f6b45; }
+.overview .overview-summary > [data-stage="awaiting"] { --kpi: #8a5300; }
+.overview .overview-summary > [data-measure="finish"] { --kpi: #475569; }
+
+.overview .overview-summary > div :is(dt, dt a, strong) { color: var(--kpi); }
+.overview .overview-summary > div :is(small, .muted) { color: var(--soft); }
+
+
+
+/* Shared colors for production metrics and activity labels. */
+.overview [data-measure] {
+  --output-text-on-fill: var(--action-ink);
+  --output-text-on-light: color-mix(in srgb, var(--output-series) 52%, var(--action-ink));
+}
+.overview [data-measure="cast"] {
+  --output-series: var(--output-cast);
+  --output-text-on-fill: #fff;
+}
+.overview [data-measure="finish"] { --output-series: var(--output-finished); }
+.overview [data-measure="accept"] { --output-series: var(--output-accepted); }
+.overview [data-measure="dispatch"] {
+  --output-series: var(--output-dispatched);
+  --output-text-on-fill: #fff;
+}
+.overview [data-measure="reject"] { --output-series: var(--output-rejected); }
+
+.overview .output .measures button[data-measure] {
+  color: var(--output-text-on-light);
+}
+
+.overview .output .measures button[data-measure]:not([aria-pressed="true"]):hover {
+  background: color-mix(in srgb, var(--output-series) 8%, var(--card));
+}
+
+.overview .output .measures button[aria-pressed="true"] {
+  background: var(--output-series);
+  border-color: var(--output-series);
+  color: var(--output-text-on-fill);
+}
+
+.overview .output .measures button[aria-pressed="true"] small {
+  color: inherit;
+}
+
+.overview .output .scroll.in th[data-measure],
+.overview .output .scroll.in td.table-emphasis[data-measure] {
+  color: var(--output-text-on-light);
+}
+
+.overview .output .scroll.in th.table-emphasis {
+  background: var(--output-series);
+  color: var(--output-text-on-fill);
+}
+
+.overview .tip i[data-measure],
+.overview .ico[data-measure] {
+  background: var(--output-series);
+  color: var(--output-text-on-fill);
+}
+
+.overview .pill[data-measure] {
+  background: color-mix(in srgb, var(--output-series) 10%, var(--card));
+  color: var(--output-text-on-light);
+}

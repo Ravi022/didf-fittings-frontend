@@ -1,0 +1,51 @@
+.order-lines-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #9dabb9 var(--table-stripe);
+}
+
+.scroll .order-lines :is(th, td) {
+  padding: .5rem .375rem;
+  vertical-align: middle;
+}
+
+.order-lines th {
+  font-size: .75rem;
+}
+
+.scroll .order-lines .order-item {
+  min-width: 10rem;
+  padding-inline: .625rem;
+  text-align: start;
+}
+
+.order-lines td.order-item {
+  font-weight: 550;
+}
+
+.order-lines .order-item small {
+  font-weight: 400;
+}
+
+.order-lines .order-balance {
+  font-weight: 700;
+}
+
+.order-lines .pbar {
+  width: 6rem;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.order-lines .pbar-fill:not(:empty) {
+  padding-inline-end: .375rem;
+  color: #021a17;
+}
+
+.order-lines .order-history {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: .125rem .375rem;
+  font-size: .75rem;
+  white-space: nowrap;
+}

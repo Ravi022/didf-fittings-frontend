@@ -81,7 +81,19 @@ export function Field({ label, hint, children, wide }: { label: string; hint?: s
 export function Dialog({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => { const d = ref.current!; if (!d.open) d.showModal(); d.querySelector<HTMLElement>('input:not([type=hidden]),select,textarea')?.focus(); }, []);
-  return <dialog ref={ref} className={wide ? 'wide' : ''} aria-label={title} onCancel={(e) => { e.preventDefault(); onClose(); }}><div className="dlg-head"><h2>{title}</h2><button type="button" className="link" onClick={onClose}>Close</button></div>{children}</dialog>;
+  return (
+    <dialog ref={ref} className={wide ? 'wide' : ''} aria-label={title} onCancel={(e) => { e.preventDefault(); onClose(); }}>
+      <div className="dlg-head">
+        <h2>{title}</h2>
+        <button type="button" className="dlg-close" aria-label="Close dialog" onClick={onClose}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      {children}
+    </dialog>
+  );
 }
 /** Enter and the arrow keys move up and down a column, as in Excel. */
 export function stepRow(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -101,12 +113,4 @@ export function Cell({ value, auto, onSave, label, num = true, disabled, classNa
   return <input className={`cell ${num ? 'num' : ''} ${s && auto !== undefined ? 'set' : ''} ${className}`} aria-label={label} inputMode={num ? 'decimal' : undefined} disabled={disabled} value={v} placeholder={auto == null ? '' : String(auto)} title={num ? undefined : v}
     onChange={(e) => set(e.target.value)} onBlur={(e) => save(e.currentTarget.value)} onKeyDown={(e) => { if (['Enter', 'ArrowDown', 'ArrowUp'].includes(e.key)) { if (!stepRow(e)) e.currentTarget.blur(); } if (e.key === 'Escape') set(s); }} />;
 }
-const STAGES = [['dispatched', 'Dispatched'], ['ready', 'Ready'], ['rework', 'Re-process'], ['awaiting', 'Inspection'], ['process', 'In process'], ['to_cast', 'To cast']] as const;
-export function Flow({ l }: { l: any }) {
-  const total = STAGES.reduce((s, [k]) => s + Math.max(0, l[k] ?? 0), 0);
-  if (!total) return <span className="muted">–</span>;
-  const label = STAGES.filter(([k]) => l[k] > 0).map(([k, n]) => `${n} ${Math.round(l[k])}`).join(', ');
-  return <span className="flow" role="img" aria-label={label} title={label}>{STAGES.map(([k]) => l[k] > 0 && <i key={k} className={`s-${k}`} style={{ flexGrow: l[k] }} />)}</span>;
-}
-export const FlowKey = () => <div className="flowkey">{STAGES.map(([k, n]) => <span key={k}><i className={`s-${k}`} />{n}</span>)}</div>;
 export const Tabs = ({ tabs, value, onChange }: { tabs: [string, string, number?][]; value: string; onChange: (v: string) => void }) => <div className="tabs" role="group">{tabs.map(([k, n, c]) => <button key={k} type="button" aria-pressed={k === value} onClick={() => onChange(k)}>{n}{c ? <em>{c}</em> : null}</button>)}</div>;

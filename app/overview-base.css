@@ -1,0 +1,436 @@
+.overview {
+  --overview-rule: #e1e7e2;
+  --overview-caption: .75rem;
+  --overview-label: .875rem;
+  --overview-body: 1rem;
+  --overview-section: 1.25rem;
+  --overview-title: 2rem;
+  --overview-kpi: 1.75rem;
+  --overview-kpi-primary: 2.25rem;
+  font-size: var(--overview-body);
+  line-height: 1.5;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-block-start: 40px;
+  display: grid;
+}
+
+.overview .head {
+  align-items: center;
+}
+
+.overview h1 {
+  letter-spacing: -.025em;
+  font-size: var(--overview-title);
+  line-height: 1.15;
+}
+
+.overview h2 {
+  overflow-wrap: anywhere;
+  font-size: var(--overview-section);
+  line-height: 1.25;
+}
+
+.overview h3 {
+  font-size: var(--overview-body);
+  line-height: 1.35;
+}
+
+.overview :is(small, .small, .muted, th, .pill, .act time, .tip, .tabs button) {
+  font-size: var(--overview-label);
+}
+
+.overview .scroll.in th {
+  white-space: normal;
+}
+
+.overview .scroll.in .table-emphasis {
+  color: var(--green-d);
+  font-weight: 600;
+}
+
+.overview .card {
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.overview-units {
+  border: 1px solid var(--line);
+  background: var(--action-hover);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.overview-units .tabs {
+  flex-wrap: nowrap;
+}
+
+.overview-units .tabs button {
+  min-height: 36px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.overview-summary {
+  grid-template-columns: minmax(0,1.35fr) repeat(3,minmax(0,1fr));
+  gap: 12px;
+  margin: 0;
+  display: grid;
+}
+
+.overview-summary > div {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 12px;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px 20px;
+  display: grid;
+}
+
+.overview-summary .summary-primary {
+  color: #fff;
+  background: var(--green-d);
+  border-color: var(--green-d);
+}
+
+.overview-summary .summary-primary :is(small, .muted) {
+  color: #cde6d5;
+}
+
+.overview-summary .summary-primary strong {
+  font-size: var(--overview-kpi-primary);
+}
+
+.overview-summary dt {
+  font-size: var(--overview-body);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.overview-summary a {
+  text-underline-offset: 3px;
+}
+
+.overview-summary dd {
+  margin: 0;
+}
+
+.overview-summary dd:first-of-type {
+  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  margin-block: 3px;
+  display: flex;
+}
+
+.overview-summary strong {
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+  font-size: var(--overview-kpi);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.overview-summary strong span {
+  letter-spacing: 0;
+  font-size: var(--overview-label);
+}
+
+.overview-summary small {
+  color: var(--soft);
+}
+
+.overview .pipe {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px;
+}
+
+.overview .pipe button {
+  background: var(--card);
+  overflow-wrap: anywhere;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 10px;
+}
+
+.overview .pipe b {
+  font-size: var(--overview-section);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.overview .pipe small {
+  display: block;
+  font-size: var(--overview-label);
+}
+
+.overview-charts {
+  align-items: start;
+  gap: 20px;
+  display: grid;
+}
+
+.overview-charts {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.14fr);
+}
+
+.overview .drill, .overview .output {
+  container-type: inline-size;
+}
+
+.overview-charts .btn.small {
+  min-height: 34px;
+}
+
+.overview .crumbs, .overview .output-controls {
+  border-bottom: 1px solid var(--overview-rule);
+  padding-block-end: 12px;
+}
+
+.overview .crumbs {
+  overflow-wrap: anywhere;
+}
+
+.overview .crumbs button {
+  text-align: start;
+  min-width: 0;
+}
+
+.overview .lead b {
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--overview-kpi);
+}
+
+.overview .whole {
+  height: 22px;
+}
+
+.overview .whole:empty {
+  display: none;
+}
+
+.overview .stages button, .overview .measures button {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  border-radius: 6px;
+  min-width: 0;
+  padding: 7px 6px;
+}
+
+.overview .stages b, .overview .measures b {
+  white-space: normal;
+  font-size: var(--overview-body);
+}
+
+.overview :is(.stages, .measures) :is(span, small) {
+  font-size: var(--overview-label);
+}
+
+.overview .stages {
+  border-bottom: 1px solid var(--overview-rule);
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  padding-bottom: 12px;
+}
+
+.overview .bars button {
+  min-height: 44px;
+}
+
+.overview .bars li+li {
+  border-top: 1px solid var(--overview-rule);
+}
+
+.overview .track > span {
+  height: 12px;
+}
+
+.overview .output-controls {
+  overflow-wrap: anywhere;
+  gap: 8px;
+  display: grid;
+}
+
+.overview .output-controls .tabs button {
+  min-height: 36px;
+  padding-inline: 8px;
+}
+
+.overview .measures {
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 4px;
+}
+
+.overview .plot {
+  height: 280px;
+  padding: 12px 0 26px 52px;
+}
+
+.overview .grid0 {
+  inset: 12px 0 26px 52px;
+}
+
+.overview .grid0 span {
+  border-color: var(--overview-rule);
+}
+
+.overview .grid0 span:last-child {
+  border-color: #aeb9b1;
+}
+
+.overview .grid0 em {
+  font-size: var(--overview-caption);
+}
+
+.line-slots {
+  height: 100%;
+  display: flex;
+  position: relative;
+}
+
+.output-line {
+  pointer-events: none;
+  fill: none;
+  width: 100%;
+  height: 100%;
+  stroke: var(--output-series);
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.line-slots button {
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  position: relative;
+}
+
+.line-slots button:disabled {
+  cursor: default;
+}
+
+.line-slots button:is(:focus-visible, :not(:disabled):hover, [aria-pressed=true]) {
+  background: color-mix(in srgb, var(--output-series) 8%, transparent);
+  z-index: 1;
+}
+
+.output-point {
+  border: 1px solid var(--card);
+  background: var(--output-series);
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%,50%);
+}
+
+.line-slots.dense .output-point {
+  visibility: hidden;
+}
+
+.line-slots button:is(:focus-visible, :hover, [aria-pressed=true]) .output-point {
+  visibility: visible;
+  border-width: 2px;
+  width: 10px;
+  height: 10px;
+}
+
+.line-slots em {
+  color: var(--soft);
+  white-space: nowrap;
+  margin-top: 4px;
+  font-size: var(--overview-caption);
+  font-style: normal;
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+
+.line-slots button:last-child em {
+  inset-inline: auto 0;
+}
+
+@container (max-width:480px) {
+  .overview .stages {
+    grid-template-columns: minmax(0,1fr);
+    gap: 0;
+  }
+  .overview .stages button {
+    grid-template: auto/minmax(0,1fr) minmax(0,.65fr) minmax(0,.65fr);
+    align-items: baseline;
+    gap: 6px;
+    min-height: 36px;
+  }
+  .overview .stages button > :not(span) {
+    text-align: end;
+  }
+}
+
+@container (max-width:365px) {
+  .overview .measures {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  .overview .bars button {
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 5px 10px;
+  }
+  .overview .bars .track {
+    grid-area: 2/1/auto/-1;
+  }
+  .overview .plot {
+    height: 216px;
+  }
+}
+
+@media (max-width:1140px) {
+  .overview-charts {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .overview .pipe {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+  }
+}
+
+@media (max-width:780px) {
+  .overview {
+    padding-block-start: 20px;
+  }
+  .overview-summary {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width:560px) {
+  .overview, .overview-charts {
+    gap: 14px;
+  }
+  .overview {
+    --overview-title: 1.75rem;
+    --overview-kpi: 1.5rem;
+    --overview-kpi-primary: 2rem;
+  }
+  .overview .card, .overview-summary > div {
+    padding: 12px;
+  }
+  .overview .pipe {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
