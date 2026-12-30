@@ -222,7 +222,7 @@ export function Explorer({
         <h2>Balance to dispatch</h2>
         {error ? (
           <div className="empty" role="alert">
-            Could not load the dispatch balance.{" "}
+            No Data available.{" "}
             <button type="button" className="link" onClick={reload}>Retry</button>
           </div>
         ) : <Load />}
