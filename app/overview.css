@@ -126,6 +126,10 @@
   font-size: var(--overview-label);
 }
 
+.overview .bars[data-level="customer"] .name {
+  font-size: var(--overview-label);
+}
+
 /* ---------- small screens ---------- */
 @media (max-width: 1140px) {
   .overview .output,

@@ -470,7 +470,7 @@ export function Explorer({
             </table>
           </div>
         ) : (
-          <ul className="bars">
+          <ul className="bars" data-level={d.level}>
             {list.map((r: any) => (
               <li key={r.id}>
                 <button

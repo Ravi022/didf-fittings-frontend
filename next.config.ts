@@ -7,7 +7,8 @@ if (process.env.VERCEL === '1' && process.env.VERCEL_ENV !== 'development') {
   }
 }
 const config: NextConfig = {
-  turbopack: { root: __dirname },
+  // Next.js 16 loads this file as ESM on some hosts, where __dirname is undefined.
+  turbopack: { root: process.cwd() },
   poweredByHeader: false,
   agentRules: false,
   // the order workbook is about 15 MB; Next cuts uploads at 10 MB unless told otherwise (Express allows 40)

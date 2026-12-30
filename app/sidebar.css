@@ -1,6 +1,6 @@
 .app {
   display: grid;
-  grid-template-columns: 248px minmax(0, 1fr);
+  grid-template-columns: 220px minmax(0, 1fr);
   min-height: 100vh;
 }
 
@@ -38,7 +38,7 @@
 
 .sidebar-logo img {
   display: block;
-  width: min(100%, 11rem);
+  width: min(100%, 8.5rem);
   height: auto;
 }
 
@@ -302,5 +302,16 @@
 
   .sidebar-panel {
     border-top: 1px solid var(--sidebar-line);
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1536px) and (max-height: 1000px) {
+  .app:not(.sidebar-collapsed) {
+    grid-template-columns: 208px minmax(0, 1fr);
+  }
+
+  .sidebar .sidebar-nav {
+    padding: 10px;
+    gap: 10px;
   }
 }

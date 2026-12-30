@@ -409,6 +409,17 @@
   }
 }
 
+@media (min-width: 901px) and (max-width: 1536px) and (max-height: 1000px) {
+  .overview {
+    padding-block-start: 30px;
+  }
+
+  .overview .card,
+  .overview-summary > div {
+    padding: 14px 16px;
+  }
+}
+
 @media (max-width:780px) {
   .overview {
     padding-block-start: 20px;
