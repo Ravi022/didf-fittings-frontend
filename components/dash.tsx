@@ -218,8 +218,14 @@ export function Explorer({
     [item, setItem] = useState<any>(null);
   if (!d)
     return (
-      <section className="card">
-        <Load error={error} />
+      <section className="card stack drill">
+        <h2>Balance to dispatch</h2>
+        {error ? (
+          <div className="empty" role="alert">
+            Could not load the dispatch balance.{" "}
+            <button type="button" className="link" onClick={reload}>Retry</button>
+          </div>
+        ) : <Load />}
       </section>
     );
   const st = STAGES.find(([k]) => k === place.stage),
@@ -702,7 +708,7 @@ export function Trend({
         </nav>
       )}
       {!data ? (
-        <Load error={error} />
+        <Load error={error ? "Could not load plant output." : undefined} />
       ) : (
         <div className={stale ? "stack old" : "stack"}>
           <div className="measures">

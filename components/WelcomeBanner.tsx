@@ -3,8 +3,8 @@ import styles from './WelcomeBanner.module.css';
 
 type Props = {
   name: string;
-  awaitingMT: number;
-  readyMT: number;
+  awaitingMT: number | null;
+  readyMT: number | null;
 };
 
 const bolts = Array.from({ length: 8 }, (_, index) => {
